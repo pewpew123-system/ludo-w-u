@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ludo 💖</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #ffc0cb;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hidden { display: none; }
+
+    /* CENTER CARD */
+    .card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 360px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #ff69b4;
+      color: white;
+      box-shadow: 0 0 25px rgba(255,105,180,0.9);
+      animation: glow 2s infinite;
+    }
+
+    #noBtn {
+      background: #ddd;
+      color: #333;
+      position: absolute;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px #ff69b4; }
+      50% { box-shadow: 0 0 30px #ff69b4; }
+      100% { box-shadow: 0 0 10px #ff69b4; }
+    }
+
+    /* PANDA FALL */
+    .falling-panda {
+      position: fixed;
+      top: -100px;
+      font-size: 60px;
+      animation: fall 6s linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+
+    .sparkle {
+      position: fixed;
+      top: -20px;
+      color: white;
+      font-size: 20px;
+      animation: fall 5s linear forwards;
+    }
+  </style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" preload="auto" playsinline>
+  <source src="Nupur.mp4" type="audio/mp4">
+</audio>
+
+<!-- INTRO -->
+<div id="intro" class="card">
+  <div style="font-size:80px">🧸🏍️</div>
+  <p>Special delivery...</p>
+  <button onclick="deliverParcel()">Continue</button>
+</div>
+
+<!-- PARCEL -->
+<div id="parcel" class="card hidden">
+  <div style="font-size:70px">📦</div>
+  <p style="color:#ff69b4;font-weight:bold">open the parcel for a surprise...</p>
+  <button onclick="openLetter()">Open</button>
+</div>
+
+<!-- LETTER -->
+<div id="letter" class="card hidden">
+  <div style="font-size:80px">✉️</div>
+  <button style="background:pink;border-radius:50%;padding:20px" onclick="startMusicAndQuestion()">❤️ open</button>
+</div>
+
+<!-- QUESTION -->
+<div id="question" class="card hidden">
+  <div style="font-size:80px">🦝</div>
+  <h2>Will you be my valentine jaanu?</h2>
+  <div style="margin-top:20px">
+    <button id="yesBtn" onclick="approve()">YES</button>
+    <button id="noBtn" onclick="moveNo()">NO</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="hidden">
+  <h1 style="color:navy;font-size:48px">RACCOON APPROVES</h1>
+  <p style="color:navy;font-weight:bold">p.s. Evan loves you...</p>
+</div>
+
+<script>
+  let noCount = 0;
+
+  function deliverParcel() {
+    intro.classList.add('hidden');
+    parcel.classList.remove('hidden');
+  }
+
+  function openLetter() {
+    parcel.classList.add('hidden');
+    letter.classList.remove('hidden');
+  }
+
+  function startMusicAndQuestion() {
+    document.getElementById('bgMusic').play();
+    letter.classList.add('hidden');
+    question.classList.remove('hidden');
+    moveNo();
+  }
+
+  function moveNo() {
+    noCount++;
+    if (noCount >= 7) {
+      noBtn.style.display = 'none';
+      return;
+    }
+    noBtn.style.left = Math.random()*70 + '%';
+    noBtn.style.top = Math.random()*70 + '%';
+  }
+
+  function approve() {
+    question.classList.add('hidden');
+    final.classList.remove('hidden');
+    for (let i=0;i<25;i++) {
+      let p = document.createElement('div');
+      p.className = 'falling-panda';
+      p.style.left = Math.random()*100 + 'vw';
+      p.textContent = '🦝';
+      document.body.appendChild(p);
+
+      let s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random()*100 + 'vw';
+      s.textContent = '✨';
+      document.body.appendChild(s);
+    }
+  }
+</script>
+
+</body>
+</html>
